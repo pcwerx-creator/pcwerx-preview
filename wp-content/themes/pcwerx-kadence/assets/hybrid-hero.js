@@ -126,6 +126,6 @@
   var sticky=hero.querySelector('.is-zoom .pcw-hero__stage')||hero.querySelector('.pcw-hero__sticky')||hero;
   try{ var c=d.createElement('canvas'); c.width=c.height=128; var x=c.getContext('2d'), im=x.createImageData(128,128), a=im.data;
     for(var i=0;i<a.length;i+=4){ var v=Math.random()*255|0; a[i]=a[i+1]=a[i+2]=v; a[i+3]=255; } x.putImageData(im,0,0);
-    var g=d.createElement('span'); g.className='pcw-grain'; g.setAttribute('aria-hidden','true'); g.style.backgroundImage='url('+c.toDataURL('image/png')+')'; sticky.appendChild(g);
+    var g=d.createElement('span'); g.className='pcw-grain'; g.setAttribute('aria-hidden','true'); var gi=d.createElement('i'); gi.style.backgroundImage='url('+c.toDataURL('image/png')+')'; g.appendChild(gi); sticky.appendChild(g); /* PERF Nov 28: tile lives on an inner <i> that moves with transform (composited) instead of animating background-position */
   }catch(e){}
 })();

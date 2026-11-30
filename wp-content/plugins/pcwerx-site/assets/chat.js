@@ -66,7 +66,7 @@
     var tsSlot=f.querySelector('.pcw-lead-ts');
     if(C.turnstile&&tsSlot){tsSlot.hidden=false;var theme=(document.documentElement.getAttribute('data-theme')==='light')?'light':'dark';
       function paint(){if(!window.turnstile||tsSlot.dataset.ready)return;tsSlot.dataset.ready='1';window.turnstile.render(tsSlot,{sitekey:C.turnstile,theme:theme,callback:function(tok){f.dataset.ts=tok;},'expired-callback':function(){f.dataset.ts='';},'error-callback':function(){f.dataset.ts='';}});}
-      if(window.turnstile)paint();else{var tries=0,iv=setInterval(function(){if(window.turnstile||++tries>40){clearInterval(iv);paint();}},250);}}
+      if(window.turnstile)paint();else{if(window.pcwTurnstileLoad)window.pcwTurnstileLoad();var tries=0,iv=setInterval(function(){if(window.turnstile||++tries>40){clearInterval(iv);paint();}},250);}}
     f.addEventListener('submit',function(e){e.preventDefault();var v={};['name','email','phone','question','website'].forEach(function(k){v[k]=f.elements[k].value.trim();});var err=f.querySelector('.err');
       if(!v.name||!/^\S+@\S+\.\S+$/.test(v.email)||v.phone.replace(/\D/g,'').length<10||!v.question){err.textContent='Please add your name, a valid email, a 10-digit phone number and your question.';return;}
       if(C.turnstile){v.turnstile=f.dataset.ts||'';if(!v.turnstile){err.textContent='Please confirm you are not a robot and try again.';return;}}

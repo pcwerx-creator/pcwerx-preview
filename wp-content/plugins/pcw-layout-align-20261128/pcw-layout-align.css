@@ -1,0 +1,73 @@
+/* PC Werx layout align (28 Nov 2026)
+   Sitewide desktop rule, scoped so .pcw-flow pages (FAQ, AI, service children, etc.)
+   keep their existing contained typography.
+   1) Top-level Kadence pcw-sec / cards rows: full-bleed background, inner content
+      boxed to --max (1200px) so every section shares the same left/right edges
+      as the CTA and even intro bands. Fixes odd-vs-even max-width mismatch.
+   2) Multi-column pcw-sec rows: top-align (overrides align-items:center).
+   3) Top-level [pcw_page_faq] output (direct child of article), e.g. residential:
+      keep the dark/light page background full-bleed, box the heading + accordion
+      to the same 1200px container.
+*/
+
+article > .kb-row-layout-wrap.pcw-sec,
+article > .kb-row-layout-wrap.pcw-cards-row {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+article > .kb-row-layout-wrap.pcw-sec > .kt-row-column-wrap,
+article > .kb-row-layout-wrap.pcw-cards-row > .kt-row-column-wrap {
+  max-width: var(--max);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+article > .kb-row-layout-wrap.pcw-sec > .kt-row-column-wrap {
+  align-items: flex-start !important;
+}
+
+/* Cards stay stretched so card columns share height */
+article > .kb-row-layout-wrap.pcw-cards-row > .kt-row-column-wrap,
+article > .kb-row-layout-wrap.pcw-sec--cards > .kt-row-column-wrap,
+article > .kb-row-layout-wrap.pcw-sec .pcw-inner .kt-row-column-wrap {
+  align-items: stretch !important;
+}
+
+article > .pcw-page-faq {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 56px 24px;
+  margin: 0;
+}
+
+article > .pcw-page-faq > h2,
+article > .pcw-page-faq > .pcw-faq__list {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+article > .pcw-page-faq > h2 {
+  margin-top: 0;
+}
+
+article > .pcw-page-faq > h2::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-2), var(--blue));
+  margin-bottom: 14px;
+}
+
+@media (max-width: 767px) {
+  article > .pcw-page-faq {
+    padding: 40px 18px;
+  }
+}
